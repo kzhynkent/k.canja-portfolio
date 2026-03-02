@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { Archivo_Black } from "next/font/google";
+import "./globals.css";
+
+const archivoBlack = Archivo_Black({ weight: "400", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "My Portfolio",
+  description: "Personal Web Portfolio",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="scroll-smooth">
+      <body className={`${archivoBlack.className} bg-slate-950 text-slate-50 antialiased`}>
+        {children}
+      </body>
+    </html>
+  );
+}
